@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumivra Books - Premium Reader</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="dark">
+    <!-- Navbar -->
+    <nav class="navbar glass">
+        <div class="logo"><i class="fas fa-book-open glow-icon"></i> Lumivra</div>
+        <ul class="nav-links">
+            <li><a href="#" class="active" onclick="switchTab('home', event)">Home</a></li>
+            <li><a href="#" onclick="switchTab('library', event)">Library</a></li>
+            <li><a href="#" class="btn-import" onclick="openImportModal()"><i class="fas fa-plus"></i> Import</a></li>
+            <li><a href="#" onclick="openLoginModal()"><i class="fas fa-user-circle"></i></a></li>
+            <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun" id="theme-icon"></i></button></li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <!-- Home -->
+        <section id="home-section" class="tab-content active-tab">
+            <div class="hero glass">
+                <h1 class="gradient-text">Dive Into Infinite Worlds</h1>
+                <p>Curated school materials and general books designed for a premium reading experience.</p>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search titles, authors...">
+                    <button class="btn-primary" onclick="searchBooks()"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="recently-read" id="recently-read-container" style="display:none;">
+                <h2><i class="fas fa-history glow-icon"></i> Pick Up Where You Left Off</h2>
+                <div class="book-grid" id="recent-books-grid"></div>
+            </div>
+        </section>
+
+        <!-- Library -->
+        <section id="library-section" class="tab-content">
+            <div class="filter-controls" id="main-filter-controls">
+                <button class="filter-btn active" onclick="filterCategory('all', event)">All Books</button>
+                <button class="filter-btn" onclick="filterCategory('school', event)">School Study Material</button>
+                <button class="filter-btn" onclick="filterCategory('general', event)">General Reading</button>
+                <button class="filter-btn" onclick="filterCategory('favorites', event)">Favorites <i class="fas fa-heart" style="color: #f43f5e;"></i></button>
+            </div>
+            <div class="filter-controls" id="sub-filter-controls" style="display:none; margin-top: -10px; margin-bottom: 30px; gap: 10px;"></div>
+            
+            <div class="book-grid" id="main-book-grid"></div>
+        </section>
+
+        <!-- Reader -->
+        <section id="reader-section" class="tab-content">
+            <div class="reader-toolbar glass">
+                <button class="btn-icon" onclick="switchTab('library')"><i class="fas fa-arrow-left"></i> Library</button>
+                <div class="reader-controls">
+                    <button class="btn-icon" onclick="changeFontSize(-2)">A-</button>
+                    <button class="btn-icon" onclick="changeFontSize(2)">A+</button>
+                    <button class="btn-icon btn-tts" onclick="toggleTts()"><i class="fas fa-volume-up"></i> Read</button>
+                    <button class="btn-icon" onclick="toggleBookmark()"><i class="fas fa-heart" id="bookmark-icon"></i></button>
+                </div>
+            </div>
+            
+            <div class="reader-container">
+                <div class="reader-content" id="reader-content-area">
+                    <h2 id="reader-title">Title</h2>
+                    <div id="pdf-container"><canvas id="pdf-render"></canvas></div>
+                    <div id="text-content"></div>
+                </div>
+            </div>
+
+            <div class="reader-footer glass">
+                <button class="btn-primary" onclick="prevPage()"><i class="fas fa-chevron-left"></i> Prev</button>
+                <span class="page-indicator">Page <span id="current-page">1</span> / <span id="total-pages">1</span></span>
+                <button class="btn-primary" onclick="nextPage()">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="reading-progress"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Import Modal -->
+    <div id="importModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close" onclick="closeImportModal()">&times;</span>
+            <h2><i class="fas fa-cloud-upload-alt glow-icon"></i> Add New Book</h2>
+            <form id="importForm" onsubmit="handleImport(event)">
+                <input type="text" id="importTitle" placeholder="Book Title" required>
+                <input type="text" id="importAuthor" placeholder="Author" required>
+                <select id="importCategory" required onchange="updateImportSubCategories()">
+                    <option value="" disabled selected>Select Main Category</option>
+                    <option value="school">School Study Material</option>
+                    <option value="general">General Reading Books</option>
+                </select>
+                <select id="importSubCategory" required>
+                    <option value="" disabled selected>Select Sub-category</option>
+                </select>
+                <input type="file" id="importFile" accept="application/pdf" required style="padding: 10px; cursor: pointer;">
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:15px;"><i class="fas fa-save"></i> Save to Library</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:15px;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
